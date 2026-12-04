@@ -18,7 +18,7 @@ lmd:supersedes: https://wazootech.github.io/wiki/
 
 **Repository:** [github.com/wazootech/linked-markdown](https://github.com/wazootech/linked-markdown)
 **Reference Implementations:**
-- TypeScript: [`@wazoo/linked-markdown`](https://jsr.io/@wazoo/linked-markdown) on JSR ([github.com/wazootech/linked-markdown-ts](https://github.com/wazootech/linked-markdown-ts))
+- TypeScript: [`@wazootech/linked-markdown`](https://www.npmjs.com/package/@wazootech/linked-markdown) on npm ([github.com/wazootech/linked-markdown-ts](https://github.com/wazootech/linked-markdown-ts))
 - Python: [`linked-markdown`](https://pypi.org/project/linked-markdown/) on PyPI ([github.com/wazootech/linked-markdown-py](https://github.com/wazootech/linked-markdown-py))
 **License:** MIT
 

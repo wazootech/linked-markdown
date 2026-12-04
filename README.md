@@ -1,6 +1,6 @@
 # Linked Markdown
 
-[![JSR](https://jsr.io/badges/@wazoo/linked-markdown)](https://jsr.io/@wazoo/linked-markdown)
+[![npm](https://img.shields.io/npm/v/%40wazootech%2Flinked-markdown)](https://www.npmjs.com/package/@wazootech/linked-markdown)
 [![PyPI version](https://badge.fury.io/py/linked-markdown.svg)](https://pypi.org/project/linked-markdown/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21216085.svg)](https://doi.org/10.5281/zenodo.21216085)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -29,7 +29,7 @@ Ethan Davidson is a [knowledge graph engineer](./roles/knowledge-graph-engineer.
 - [**conformance/**](./conformance/) — Shared language-agnostic conformance test suite
 - [**paper/**](./paper/) — "LMD: Linked Markdown — Markdown as Semantic Infrastructure" [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21216085.svg)](https://doi.org/10.5281/zenodo.21216085)
 - [**community/**](./community/) — W3C Community Group introduction materials
-- [**TypeScript implementation**](https://github.com/wazootech/linked-markdown-ts) — [`@wazoo/linked-markdown`](https://jsr.io/@wazoo/linked-markdown) on JSR
+- [**TypeScript implementation**](https://github.com/wazootech/linked-markdown-ts) — [`@wazootech/linked-markdown`](https://www.npmjs.com/package/@wazootech/linked-markdown) on npm
 - [**Python implementation**](https://github.com/wazootech/linked-markdown-py) — [`linked-markdown`](https://pypi.org/project/linked-markdown/) on PyPI
 
 ### Installation
@@ -40,11 +40,10 @@ pip install linked-markdown
 ```
 
 ```sh
-# TypeScript (Deno)
-deno add jsr:@wazoo/linked-markdown
-
-# TypeScript (Node)
-npx jsr add @wazoo/linked-markdown
+# TypeScript
+npm install @wazootech/linked-markdown     # Node.js 22 or newer
+bun add @wazootech/linked-markdown         # Bun
+deno add npm:@wazootech/linked-markdown    # Deno
 ```
 
 ### RDF compatibility
@@ -67,7 +66,7 @@ g.parse(data=json.dumps(result.attrs), format="json-ld")
 
 ```ts
 import jsonld from "jsonld";
-import { extract } from "@wazoo/linked-markdown";
+import { extract } from "@wazootech/linked-markdown";
 
 const result = extract(markdown);
 const quads = await jsonld.toRDF(result.attrs);

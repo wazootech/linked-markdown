@@ -108,5 +108,5 @@ Each error case MUST throw a `LinkedMarkdownError` with the specified error code
 
 ## Reference implementations
 
-- [**TypeScript**](https://github.com/wazootech/linked-markdown-ts) — `@wazoo/linked-markdown` on JSR
+- [**TypeScript**](https://github.com/wazootech/linked-markdown-ts) — `@wazootech/linked-markdown` on npm
 - [**Python**](https://github.com/wazootech/linked-markdown-py) — `linked-markdown-py` on PyPI

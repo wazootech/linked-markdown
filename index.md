@@ -6,5 +6,5 @@ A specification for structuring, validating, and querying typed Markdown documen
 - [**conformance/**](./conformance/) — Shared language-agnostic conformance test suite
 - [**paper/**](./paper/) — "LMD: Linked Markdown — Markdown as Semantic Infrastructure" [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21216085.svg)](https://doi.org/10.5281/zenodo.21216085)
 - [**community/**](./community/) — W3C Community Group introduction materials
-- [**TypeScript implementation**](https://github.com/wazootech/linked-markdown-ts) — [`@wazoo/linked-markdown`](https://jsr.io/@wazoo/linked-markdown) on JSR
+- [**TypeScript implementation**](https://github.com/wazootech/linked-markdown-ts) — [`@wazootech/linked-markdown`](https://www.npmjs.com/package/@wazootech/linked-markdown) on npm
 - [**Python implementation**](https://github.com/wazootech/linked-markdown-py) — [`linked-markdown`](https://pypi.org/project/linked-markdown/) on PyPI
