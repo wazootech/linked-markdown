@@ -2,3 +2,5 @@
 !paper/paper.pdf
 *.tex
 .DS_Store
+_site
+.wrangler

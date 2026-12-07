@@ -1,0 +1,44 @@
+// Cloudflare Workers config for linked-markdown.wazoo.dev.
+//
+// Static assets only: no Worker script. The site is the `_site` directory that
+// scripts/build-site.sh produces with pandoc (Markdown pages rendered to HTML,
+// plus the raw .md, .json, .bib and .pdf sources); the Pages workflow runs the
+// same script. Wrangler does not build it, so the Workers Builds build command
+// is:
+//
+//   bash scripts/build-site.sh
+//
+// The Workers Builds image has no pandoc, so the script downloads the pinned
+// static release and checks its SHA-256.
+//
+// Workers Builds runs `npx wrangler preview` (open beta; needs the `previews`
+// block below) on non-production branches, so every pull request gets a
+// preview URL. Previews are served at <branch>.preview.linked-markdown.wazoo.dev.
+// The route below is preview-only: `enabled: false` keeps production traffic
+// off the hostname, and Cloudflare manages its DNS record and certificate.
+//
+// Production: GitHub Pages still serves linked-markdown.wazoo.dev
+// (wazootech/workspace#67). The cutover adds a `linked-markdown.wazoo.dev`
+// custom-domain route here and removes the Pages workflow and CNAME.
+//
+// No `not_found_handling`: the site has no 404.html, so unknown paths get a
+// plain 404, as on GitHub Pages.
+{
+  "$schema": "https://unpkg.com/wrangler@4.112.0/config-schema.json",
+  "name": "linked-markdown",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "_site",
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {},
+  "routes": [
+    {
+      "pattern": "preview.linked-markdown.wazoo.dev",
+      "custom_domain": true,
+      "previews_enabled": true,
+      "enabled": false,
+    },
+  ],
+}
