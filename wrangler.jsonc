@@ -1,9 +1,15 @@
 // Cloudflare Workers config for linked-markdown.wazoo.dev.
 //
 // Static assets only: no Worker script. The site is the `_site` directory that
-// the "Build HTML pages" step in .github/workflows/deploy-pages.yml produces
-// with pandoc (Markdown pages rendered to HTML, plus the raw .md, .json, .bib
-// and .pdf sources). Wrangler does not build it; run that step first.
+// scripts/build-site.sh produces with pandoc (Markdown pages rendered to HTML,
+// plus the raw .md, .json, .bib and .pdf sources); the Pages workflow runs the
+// same script. Wrangler does not build it, so the Workers Builds build command
+// is:
+//
+//   bash scripts/build-site.sh
+//
+// The Workers Builds image has no pandoc, so the script downloads the pinned
+// static release and checks its SHA-256.
 //
 // Workers Builds runs `npx wrangler preview` (open beta; needs the `previews`
 // block below) on non-production branches, so every pull request gets a
