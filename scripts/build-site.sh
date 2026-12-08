@@ -2,8 +2,8 @@
 # Builds the static site into _site/: Markdown pages rendered to HTML with
 # pandoc, plus the raw .md, .json, .bib and .pdf sources copied alongside.
 #
-# Used by .github/workflows/deploy-pages.yml and as the Cloudflare Workers
-# Builds build command (`bash scripts/build-site.sh`; see wrangler.jsonc).
+# The Cloudflare Workers Builds build command (`bash scripts/build-site.sh`;
+# see wrangler.jsonc).
 #
 # Uses `pandoc` from PATH when there is one. Otherwise, on Linux x86_64, it
 # downloads the pinned static pandoc release from jgm/pandoc and checks its

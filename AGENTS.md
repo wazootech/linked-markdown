@@ -43,5 +43,5 @@ Family-wide rules live in the [wazootech workspace constitution](https://github.
 
 - This repo has no formatter or test suite; there is no one-command check. Verify spec changes through the implementation repos as described under Verification.
 - `.github/workflows/secret-scan.yml` runs gitleaks on every PR and push to `main`.
-- Actions in `.github/workflows/` (build and Pages deploy) are pinned to commit SHAs; `renovate.json` keeps them current.
+- Actions in `.github/workflows/` are pinned to commit SHAs; `renovate.json` keeps them current.
 - `.github/CODEOWNERS` assigns `* @EthanThatOneKid`.
