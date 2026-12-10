@@ -575,7 +575,7 @@ The `lmd:` prefix expands to `https://linked-markdown.wazoo.dev/ns#`. The follow
 - [RFC 4151](https://www.rfc-editor.org/rfc/rfc4151) -- The 'tag' URI scheme
 - [DataBooks: Markdown as Semantic Infrastructure](https://ontologist.substack.com/p/databooks-markdown-as-semantic-infrastructure) -- Cagle, Shannon 2026
 
-*Repository: github.com/wazootech/linked-markdown-paper*
+*Repository: github.com/wazootech-archive/linked-markdown-paper*
 *Specification: github.com/wazootech/linked-markdown*
 *TypeScript Implementation: github.com/wazootech/linked-markdown-ts*
 *Python Implementation: github.com/wazootech/linked-markdown-py*
