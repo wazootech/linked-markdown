@@ -1,7 +1,7 @@
 ---
 "@id": https://linked-markdown.wazoo.dev/spec/
 "@type": schema:TechArticle
-schema:schemaVersion: 0.1.0
+schema:schemaVersion: 0.2.0
 schema:creativeWorkStatus: Draft
 schema:datePublished: 2026-06-23
 schema:license:
@@ -16,7 +16,7 @@ dcterms:replaces:
 
 # Linked Markdown (LMD)
 
-**Specification Version 0.1.0 -- Draft**
+**Specification Version 0.2.0 -- Draft**
 
 **Repository:** [github.com/wazootech/linked-markdown](https://github.com/wazootech/linked-markdown)
 **Reference Implementations:**
@@ -123,7 +123,6 @@ An LMD document SHOULD declare its semantic type via `@type`. The value SHOULD b
 ```yaml
 @type:
   - schema:Person
-  - schema:DigitalDocument
 ```
 
 ### 3.3. The JSON-LD context
@@ -262,7 +261,6 @@ These considerations are deferred until the protocol reaches stability at versio
 "@id": https://example.org/docs/people/alice-smith
 "@type":
   - schema:Person
-  - schema:DigitalDocument
 @context:
   schema: https://schema.org/
   wiki: https://example.org/docs/

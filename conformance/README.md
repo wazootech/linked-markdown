@@ -1,7 +1,7 @@
 ---
 "@id": https://linked-markdown.wazoo.dev/conformance/
 "@type": lmd:ConformanceSuite
-schema:schemaVersion: 0.1.0
+schema:schemaVersion: 0.2.0
 "@context":
   lmd: https://linked-markdown.wazoo.dev/ns#
   schema: https://schema.org/
