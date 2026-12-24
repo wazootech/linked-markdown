@@ -1,0 +1,11 @@
+/ns
+  Access-Control-Allow-Origin: *
+  Link: </ns.ttl>; rel="alternate"; type="text/turtle", </ns.jsonld>; rel="alternate"; type="application/ld+json"
+/ns.ttl
+  Access-Control-Allow-Origin: *
+  ! Content-Type
+  Content-Type: text/turtle; charset=utf-8
+/ns.jsonld
+  Access-Control-Allow-Origin: *
+  ! Content-Type
+  Content-Type: application/ld+json

@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # Builds the static site into _site/: Markdown pages rendered to HTML with
-# pandoc, plus the raw .md, .json, .bib and .pdf sources copied alongside.
+# pandoc, plus the raw .md, .json, .bib and .pdf sources copied alongside, and
+# the /ns page and its RDF files, which ns/build.mjs makes from ns/ns.ttl.
 #
 # The Cloudflare Workers Builds build command (`bash scripts/build-site.sh`;
 # see wrangler.jsonc).
 #
 # Uses `pandoc` from PATH when there is one. Otherwise, on Linux x86_64, it
 # downloads the pinned static pandoc release from jgm/pandoc and checks its
-# SHA-256 before running it. Needs curl, tar, sha256sum, find and GNU sed.
+# SHA-256 before running it. Needs Node.js, curl, tar, sha256sum, find and GNU
+# sed.
 set -euo pipefail
 
 PANDOC_VERSION="3.7.0.2"
@@ -73,6 +75,8 @@ find . \( -name '*.pdf' -o -name '*.bib' -o -name '*.json' -o -name '*.md' \) \
   mkdir -p "_site/$dir"
   cp "$f" "_site/$rel"
 done
+
+node ns/build.mjs _site
 
 echo '<style>' > _style.html
 cat style.css >> _style.html
