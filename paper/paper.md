@@ -197,7 +197,7 @@ and SPARQL query execution. Available for Deno, Node, Bun, and browser via CDN.
 
 # Discussion
 
-A central design choice is that LMD does not define its own vocabulary for general-purpose metadata. The `lmd:` namespace is reserved for protocol-layer concerns: document types, versioning, validation bindings, and provenance. For subject-matter properties, LMD documents use established vocabularies such as Schema.org, Dublin Core, FOAF, and PROV-O. This keeps the `lmd:` namespace small and scoped, and means LMD is not a competing vocabulary standard — it is a Markdown-compatible container in which those vocabularies live.
+A central design choice is that LMD does not define its own vocabulary for general-purpose metadata. LMD documents use established vocabularies such as Schema.org, Dublin Core, FOAF, and PROV-O, both for their subject matter and for metadata about the document itself. Earlier drafts defined a few such terms in an `lmd:` namespace; standard terms now replace them. LMD is not a competing vocabulary standard — it is a Markdown-compatible container in which those vocabularies live.
 
 ## Limitations
 
@@ -371,7 +371,7 @@ An LMD document SHOULD declare its semantic type via `@type`. The value SHOULD b
 ```yaml
 @type:
   - schema:Person
-  - lmd:Document
+  - schema:DigitalDocument
 ```
 
 ### 3.3. The JSON-LD context
@@ -383,18 +383,17 @@ The context MUST include at minimum:
 ```yaml
 @context:
   schema: https://schema.org/
-  lmd: https://linked-markdown.wazoo.dev/ns#
 ```
 
 Processors SHOULD provide a default context that includes commonly used prefixes (`schema`, `lmd`, `rdf`, `rdfs`, `xsd`, `dc`, `dcterms`, `foaf`). A document may override any default prefix.
 
 ### 3.4. Vocabulary conventions
 
-The `lmd:` prefix defines terms specific to the LMD protocol layer -- document types and versioning. These terms describe a document's relationship to the LMD protocol rather than its subject matter.
+Documents SHOULD use established vocabularies such as Schema.org (`schema:`), Dublin Core (`dcterms:`), or FOAF (`foaf:`), both for their subject matter and for metadata about the document itself, such as its type, version, and license. LMD does not replace existing vocabularies; it provides a Markdown-compatible substrate in which they coexist.
 
-For subject-matter and general-purpose metadata, documents SHOULD use established vocabularies such as Schema.org (`schema:`), Dublin Core (`dcterms:`), or FOAF (`foaf:`). A document that uses only standard vocabularies without any `lmd:`-prefixed properties is a valid LMD document. LMD does not replace existing vocabularies; it provides a Markdown-compatible substrate in which they coexist.
+Earlier drafts defined their own terms with the `lmd:` prefix. [Appendix B](#appendix-b-lmd-namespace) lists the standard term that replaces each one. New documents SHOULD NOT use the `lmd:` terms. A document that uses them is still a valid LMD document.
 
-A processor MAY define equivalence mappings between `lmd:` terms and terms in other vocabularies to improve interoperability with non-LMD RDF consumers. Such mappings are processor-specific and not required for conformance.
+A processor MAY treat an `lmd:` term and its replacement as equivalent. This is not required for conformance.
 
 ### 3.5. Body content
 
@@ -511,10 +510,9 @@ These considerations are deferred until the protocol reaches stability at versio
 "@id": https://example.org/docs/people/alice-smith
 "@type":
   - schema:Person
-  - lmd:Document
+  - schema:DigitalDocument
 "@context":
   schema: https://schema.org/
-  lmd: https://linked-markdown.wazoo.dev/ns#
   wiki: https://example.org/docs/
 name: Alice Smith
 description: Profile page for Alice Smith, software engineer.
@@ -543,18 +541,18 @@ Alice has been building semantic web applications since 2020.
 
 ## Appendix B: LMD namespace
 
-The `lmd:` prefix expands to `https://linked-markdown.wazoo.dev/ns#`. The following terms are defined:
+The `lmd:` prefix expands to `https://linked-markdown.wazoo.dev/ns#`. Earlier drafts defined the following terms. Their addresses keep working, but standard terms replace them. In the last column, `schema:` is `https://schema.org/` and `dcterms:` is `http://purl.org/dc/terms/`.
 
-| Term | Description |
-|------|-------------|
-| `lmd:Document` | The base type for all LMD documents |
-| `lmd:Specification` | The type for the LMD specification document |
-| `lmd:version` | The LMD specification version a document targets |
-| `lmd:status` | The document's protocol status (Draft, Stable, Deprecated) |
-| `lmd:published` | The document's publication date |
-| `lmd:license` | The document's license IRI |
-| `lmd:repository` | The document's canonical repository |
-| `lmd:supersedes` | An IRI this specification replaces |
+| Term | Description | Replaced by |
+|------|-------------|-------------|
+| `lmd:Document` | The base type for all LMD documents | `schema:DigitalDocument` |
+| `lmd:Specification` | The type for the LMD specification document | `schema:TechArticle` |
+| `lmd:version` | The LMD specification version a document targets | `schema:schemaVersion` |
+| `lmd:status` | The document's protocol status (Draft, Stable, Deprecated) | `schema:creativeWorkStatus` |
+| `lmd:published` | The document's publication date | `schema:datePublished` |
+| `lmd:license` | The document's license IRI | `schema:license` |
+| `lmd:repository` | The document's canonical repository | `schema:codeRepository` |
+| `lmd:supersedes` | An IRI this specification replaces | `dcterms:replaces` |
 
 ## Appendix C: Glossary
 

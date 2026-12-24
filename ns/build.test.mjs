@@ -16,14 +16,22 @@ test("every lmd: term in the spec is on the page, and the other way round", () =
   assert.deepEqual([...onPage].sort(), [...inSpec].sort());
 });
 
-test("the terms and their descriptions are those of the spec's Appendix B", () => {
+test("the terms, their descriptions and their replacements are those of the spec's Appendix B", () => {
   const appendix = spec.split("## Appendix B: LMD namespace")[1].split("\n## ")[0];
-  const rows = [...appendix.matchAll(/^\| `(lmd:\w+)` \| (.+) \|$/gm)];
+  const rows = [...appendix.matchAll(/^\| `(lmd:\w+)` \| (.+) \| `(\w+:\w+)` \|$/gm)];
   assert.deepEqual(
-    terms.map((term) => [term["@id"], term["rdfs:comment"]]),
-    rows.map(([, term, description]) => [term, description]),
+    terms.map((term) => [
+      term["@id"],
+      term["rdfs:comment"],
+      term["dcterms:isReplacedBy"]["@id"],
+    ]),
+    rows.map(([, ...cells]) => cells),
   );
-  for (const [, , description] of rows) assert.ok(page.includes(`<p>${description}</p>`));
+  for (const [, , description, replacement] of rows) {
+    const [prefix, name] = replacement.split(":");
+    const link = `<a href="${jsonLd["@context"][prefix]}${name}"><code>${replacement}</code></a>`;
+    assert.ok(page.includes(`<p>${description}</p>\n<p>Replaced by: ${link}</p>`));
+  }
 });
 
 test("lmd: is the namespace that the spec gives, and each term says who defines it", () => {

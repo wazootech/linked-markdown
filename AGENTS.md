@@ -26,7 +26,7 @@ consumes the updated spec before landing it.
 ## Project structure
 
 - **`spec/`** — The LMD specification (W3C JSON-LD CG work item)
-- **`ns/`** — The `lmd:` terms, published at https://linked-markdown.wazoo.dev/ns
+- **`ns/`** — The `lmd:` terms of earlier drafts and what replaces them, published at https://linked-markdown.wazoo.dev/ns
 - **`conformance/`** — Shared language-agnostic conformance test suite
 - **`paper/`** — The academic paper describing LMD
 - **`community/`** — W3C Community Group introduction materials
@@ -42,7 +42,7 @@ See [spec/index.md](spec/index.md) for full details.
 
 Family-wide rules live in the [wazootech workspace constitution](https://github.com/wazootech/workspace/blob/main/AGENTS.md#code-health-standards); this repo's specifics:
 
-- This repo has no formatter. `node --test ns/*.test.mjs` checks that the published `lmd:` terms (`ns/ns.ttl`) equal those in `spec/index.md`; change both together. Verify other spec changes through the implementation repos as described under Verification.
+- This repo has no formatter. `node --test ns/*.test.mjs` checks that the published `lmd:` terms and their replacements (`ns/ns.ttl`) equal those in `spec/index.md`; change both together. Verify other spec changes through the implementation repos as described under Verification.
 - `.github/workflows/secret-scan.yml` runs gitleaks on every PR and push to `main`.
 - Actions in `.github/workflows/` are pinned to commit SHAs; `renovate.json` keeps them current.
 - `.github/CODEOWNERS` assigns `* @EthanThatOneKid`.
