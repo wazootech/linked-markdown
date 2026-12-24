@@ -1,0 +1,67 @@
+# The terms behind the `lmd:` prefix, published at
+# https://linked-markdown.wazoo.dev/ns. This file is the only source:
+# ns/build.mjs makes the page and the JSON-LD from it.
+#
+# The terms and their descriptions are those of Appendix B of spec/index.md, and
+# ns/build.test.mjs checks that they stay the same. Change the spec first. Keep
+# one predicate per line: build.mjs reads only that form of Turtle.
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix lmd: <https://linked-markdown.wazoo.dev/ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://linked-markdown.wazoo.dev/ns>
+  a owl:Ontology ;
+  dcterms:title "LMD namespace" ;
+  dcterms:description "The lmd: prefix defines terms specific to the LMD protocol layer -- document types and versioning." ;
+  dcterms:source <https://linked-markdown.wazoo.dev/spec/> .
+
+lmd:Document
+  a rdfs:Class ;
+  rdfs:label "Document" ;
+  rdfs:comment "The base type for all LMD documents" ;
+  rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
+
+lmd:Specification
+  a rdfs:Class ;
+  rdfs:label "Specification" ;
+  rdfs:comment "The type for the LMD specification document" ;
+  rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
+
+lmd:version
+  a rdf:Property ;
+  rdfs:label "version" ;
+  rdfs:comment "The LMD specification version a document targets" ;
+  rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
+
+lmd:status
+  a rdf:Property ;
+  rdfs:label "status" ;
+  rdfs:comment "The document's protocol status (Draft, Stable, Deprecated)" ;
+  rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
+
+lmd:published
+  a rdf:Property ;
+  rdfs:label "published" ;
+  rdfs:comment "The document's publication date" ;
+  rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
+
+lmd:license
+  a rdf:Property ;
+  rdfs:label "license" ;
+  rdfs:comment "The document's license IRI" ;
+  rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
+
+lmd:repository
+  a rdf:Property ;
+  rdfs:label "repository" ;
+  rdfs:comment "The document's canonical repository" ;
+  rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
+
+lmd:supersedes
+  a rdf:Property ;
+  rdfs:label "supersedes" ;
+  rdfs:comment "An IRI this specification replaces" ;
+  rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
