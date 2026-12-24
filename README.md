@@ -26,7 +26,7 @@ Ethan Davidson is a [knowledge graph engineer](./roles/knowledge-graph-engineer.
 ```
 
 - [**spec/**](./spec/) — The LMD specification (W3C JSON-LD CG work item)
-- [**ns**](https://linked-markdown.wazoo.dev/ns) — The `lmd:` terms, as a page, Turtle and JSON-LD
+- [**ns**](https://linked-markdown.wazoo.dev/ns) — The `lmd:` terms of earlier drafts and the standard terms that replace them, as a page, Turtle and JSON-LD
 - [**conformance/**](./conformance/) — Shared language-agnostic conformance test suite
 - [**paper/**](./paper/) — "LMD: Linked Markdown — Markdown as Semantic Infrastructure" [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21216085.svg)](https://doi.org/10.5281/zenodo.21216085)
 - [**community/**](./community/) — W3C Community Group introduction materials

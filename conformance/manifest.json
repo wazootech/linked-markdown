@@ -1,6 +1,6 @@
 {
   "suite": "linked-markdown-conformance",
-  "specVersion": "0.1.0",
+  "specVersion": "0.2.0",
   "formatVersion": 1,
   "cases": [
     {

@@ -1,9 +1,10 @@
 ---
 "@id": https://linked-markdown.wazoo.dev/conformance/
 "@type": lmd:ConformanceSuite
-lmd:version: 0.1.0
+schema:schemaVersion: 0.2.0
 "@context":
   lmd: https://linked-markdown.wazoo.dev/ns#
+  schema: https://schema.org/
 ---
 
 # Linked Markdown Conformance Suite

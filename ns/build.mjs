@@ -58,12 +58,15 @@ export function toJsonLd(turtle) {
 const escapeHtml = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 
-function termHtml(term) {
+function termHtml(term, context) {
   const name = escapeHtml(term["@id"].slice("lmd:".length));
   const kind = term["@type"] === "rdfs:Class" ? "Type" : "Property";
+  const replacement = escapeHtml(term["dcterms:isReplacedBy"]["@id"]);
+  const [prefix, local] = replacement.split(":");
   return `<section id="${name}">
 <h2><code>lmd:${name}</code></h2>
 <p>${escapeHtml(term["rdfs:comment"])}</p>
+<p>Replaced by: <a href="${context[prefix]}${local}"><code>${replacement}</code></a></p>
 <p>${kind}: <a href="#${name}">${NAMESPACE}${name}</a></p>
 </section>`;
 }
@@ -101,9 +104,10 @@ ${embedded}
 <h1>${title}</h1>
 <p>${description}</p>
 <p>The prefix expands to <code>${NAMESPACE}</code>. The
-<a href="/spec/">Linked Markdown specification</a> defines these terms.</p>
+<a href="/spec/">Linked Markdown specification</a> lists these terms and
+their replacements. The addresses keep working for documents that use them.</p>
 <p>For tools: <a href="/ns.ttl">Turtle</a> or <a href="/ns.jsonld">JSON-LD</a>.</p>
-${terms.map(termHtml).join("\n")}
+${terms.map((term) => termHtml(term, jsonLd["@context"])).join("\n")}
 </body>
 </html>
 `;

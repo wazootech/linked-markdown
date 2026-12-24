@@ -2,66 +2,79 @@
 # https://linked-markdown.wazoo.dev/ns. This file is the only source:
 # ns/build.mjs makes the page and the JSON-LD from it.
 #
-# The terms and their descriptions are those of Appendix B of spec/index.md, and
-# ns/build.test.mjs checks that they stay the same. Change the spec first. Keep
-# one predicate per line: build.mjs reads only that form of Turtle.
+# Standard terms replace all of these. Old documents can still use them, so never
+# remove one.
+#
+# The terms, their descriptions and their replacements are those of Appendix B of
+# spec/index.md, and ns/build.test.mjs checks that they stay the same. Change the
+# spec first. Keep one predicate per line: build.mjs reads only that form of
+# Turtle.
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix lmd: <https://linked-markdown.wazoo.dev/ns#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
 
 <https://linked-markdown.wazoo.dev/ns>
   a owl:Ontology ;
   dcterms:title "LMD namespace" ;
-  dcterms:description "The lmd: prefix defines terms specific to the LMD protocol layer -- document types and versioning." ;
+  dcterms:description "The terms that earlier drafts of Linked Markdown defined with the lmd: prefix. Standard terms replace them. Do not use them in new documents." ;
   dcterms:source <https://linked-markdown.wazoo.dev/spec/> .
 
 lmd:Document
   a rdfs:Class ;
   rdfs:label "Document" ;
   rdfs:comment "The base type for all LMD documents" ;
+  dcterms:isReplacedBy schema:DigitalDocument ;
   rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
 
 lmd:Specification
   a rdfs:Class ;
   rdfs:label "Specification" ;
   rdfs:comment "The type for the LMD specification document" ;
+  dcterms:isReplacedBy schema:TechArticle ;
   rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
 
 lmd:version
   a rdf:Property ;
   rdfs:label "version" ;
   rdfs:comment "The LMD specification version a document targets" ;
+  dcterms:isReplacedBy schema:schemaVersion ;
   rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
 
 lmd:status
   a rdf:Property ;
   rdfs:label "status" ;
   rdfs:comment "The document's protocol status (Draft, Stable, Deprecated)" ;
+  dcterms:isReplacedBy schema:creativeWorkStatus ;
   rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
 
 lmd:published
   a rdf:Property ;
   rdfs:label "published" ;
   rdfs:comment "The document's publication date" ;
+  dcterms:isReplacedBy schema:datePublished ;
   rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
 
 lmd:license
   a rdf:Property ;
   rdfs:label "license" ;
   rdfs:comment "The document's license IRI" ;
+  dcterms:isReplacedBy schema:license ;
   rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
 
 lmd:repository
   a rdf:Property ;
   rdfs:label "repository" ;
   rdfs:comment "The document's canonical repository" ;
+  dcterms:isReplacedBy schema:codeRepository ;
   rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
 
 lmd:supersedes
   a rdf:Property ;
   rdfs:label "supersedes" ;
   rdfs:comment "An IRI this specification replaces" ;
+  dcterms:isReplacedBy dcterms:replaces ;
   rdfs:isDefinedBy <https://linked-markdown.wazoo.dev/ns> .
