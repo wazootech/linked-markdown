@@ -162,6 +162,7 @@ pipelines, but inference necessarily loses information that only author-
 intent typing can provide.
 
 LMD differs from all prior work in three key ways:
+
 1. Frontmatter is valid JSON-LD by construction, not converted to RDF
 2. Validation and query are specified using W3C standards (SHACL, SPARQL)
 3. Capabilities are layered (Core, Validation, Query, Publish) and independently adoptable
@@ -267,9 +268,12 @@ The full specification follows in Appendix A.
 **Specification Version 0.2.0 -- Draft**
 
 **Repository:** [github.com/wazootech/linked-markdown](https://github.com/wazootech/linked-markdown)
+
 **Reference Implementations:**
+
 - TypeScript: [`@wazoo/linked-markdown`](https://jsr.io/@wazoo/linked-markdown) on JSR ([github.com/wazootech/linked-markdown-ts](https://github.com/wazootech/linked-markdown-ts))
 - Python: [`linked-markdown`](https://pypi.org/project/linked-markdown/) on PyPI ([github.com/wazootech/linked-markdown-py](https://github.com/wazootech/linked-markdown-py))
+
 **License:** MIT
 
 ## Status of this document
@@ -420,6 +424,7 @@ Frontmatter MUST be a JSON-LD 1.1 document delimited by a supported delimiter pa
 | `= toml =` | TOML (accepted, not recommended) | `= toml =` |
 
 The format hint determines how the processor parses the frontmatter content:
+
 - **YAML-family**: processed with a YAML 1.x parser (which natively handles JSON).
 - **JSON**: processed with a JSON parser.
 - **TOML**: processed with a TOML parser.
@@ -449,6 +454,7 @@ YAML syntax is also conforming:
   schema: https://schema.org/
 name: Example Document
 ---
+```
 
 ### 4.2. Fields
 
@@ -497,6 +503,7 @@ IRIs in `@id` and link targets MUST be validated to prevent injection of unexpec
 ## 8. IANA considerations
 
 Linked Markdown does not currently require any IANA registrations. Future versions may request:
+
 - A media type registration (e.g., `text/lmd` or `application/lmd+json`)
 - A URI scheme registration (if a dedicated `lmd:` scheme is desired)
 
