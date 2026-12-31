@@ -52,11 +52,11 @@
   "devDependencies": {
     "@rdfjs/types": "^2.0.0",
     "@std/front-matter": "npm:@jsr/std__front-matter@^1.0.9",
-    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/core": "10.3.0",
     "@types/node": "^26.0.0",
     "jsonld": "^9.0.0",
-    "oxlint": "1.98.0",
-    "tsdown": "0.23.11",
+    "oxlint": "1.99.0",
+    "tsdown": "0.23.13",
     "typescript": "^7.0.0"
   }
 }
