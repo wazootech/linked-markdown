@@ -16,6 +16,9 @@ PANDOC_VERSION="3.7.0.2"
 PANDOC_SHA256="8f8f67fdd540b6519326b0ac49d5c55c5d5d15e43920e80a086e02c8aff83268"
 PANDOC_URL="https://github.com/jgm/pandoc/releases/download/${PANDOC_VERSION}/pandoc-${PANDOC_VERSION}-linux-amd64.tar.gz"
 
+# Heading ids match GitHub's, so a link such as #41-syntax works in both places.
+FORMAT="markdown+gfm_auto_identifiers"
+
 cd "$(dirname "$0")/.."
 
 if command -v pandoc >/dev/null 2>&1; then
@@ -43,7 +46,7 @@ while IFS= read -r -d '' f; do
 
   if [ "$dir" = "." ]; then
     if [ "$base" = "README" ]; then
-      "$PANDOC" "$f" -f markdown -t html -s \
+      "$PANDOC" "$f" -f "$FORMAT" -t html -s \
         --metadata title="Linked Markdown Protocol" \
         -o "_site/index.html"
     fi
@@ -60,7 +63,7 @@ while IFS= read -r -d '' f; do
     out="_site/$dir/$base.html"
   fi
 
-  "$PANDOC" "$f" -f markdown -t html -s \
+  "$PANDOC" "$f" -f "$FORMAT" -t html -s \
     --metadata title="Linked Markdown Protocol" \
     -o "$out"
 done < <(find . -name '*.md' -not -path './.github/*' -not -path './.git/*' -not -path './_site/*' -not -path './conformance/cases/*' -print0)
