@@ -19,7 +19,8 @@ jobs:
 
       - name: Build PDF
         working-directory: paper
-        run: make
+        # -B: paper.pdf is committed, so plain make can find it up to date and build nothing.
+        run: make -B
 
       - name: Upload PDF artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
