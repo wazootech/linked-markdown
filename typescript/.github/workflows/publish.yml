@@ -1,0 +1,116 @@
+name: Publish
+
+# A push to main publishes package.json's version to npm, unless that version is
+# already there. npm accepts this workflow file in this repository (trusted
+# publishing), so there is no token, and it records where the package was built.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One version at a time, so two close together can't publish out of order.
+concurrency:
+  group: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # npm signs in with this job's identity.
+      id-token: write
+    outputs:
+      name: ${{ steps.version.outputs.name }}
+      version: ${{ steps.version.outputs.version }}
+      published: ${{ steps.publish.outputs.published }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.x"
+      # Trusted publishing needs npm 11.5.1 or newer; Node.js 24.11.1 ships 11.6.2.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.x
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run ci
+      - run: bun run build
+      # Pack once, so the file that is checked is the file that is published.
+      - name: Pack
+        id: pack
+        run: |
+          tarball=$(npm pack --silent --ignore-scripts)
+          test -f "$tarball"
+          echo "tarball=./$tarball" >> "$GITHUB_OUTPUT"
+      - name: Check the package on Node.js, Bun and Deno
+        run: bun run check:package "$TARBALL"
+        env:
+          TARBALL: ${{ steps.pack.outputs.tarball }}
+      - name: Check whether this version is already on npm
+        id: version
+        run: |
+          name=$(node -p 'require("./package.json").name')
+          version=$(node -p 'require("./package.json").version')
+          url="https://registry.npmjs.org/$name/$version"
+          status=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 "$url")
+          case "$status" in
+            200) echo "::notice::$version is already on npm; nothing to publish. Change the version in package.json to release." ;;
+            404) echo "publish=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::npm answered $status for $url"; exit 1 ;;
+          esac
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      # A prerelease (0.2.0-rc.0) goes to the `next` tag, so a plain install never
+      # gets it. A stable version names no tag: npm then uses `latest`, and refuses
+      # if that would move it to an older version.
+      - name: Publish package
+        id: publish
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          case "$VERSION" in
+            *-*) npm publish "$TARBALL" --access public --tag next ;;
+            *) npm publish "$TARBALL" --access public ;;
+          esac
+          echo "published=true" >> "$GITHUB_OUTPUT"
+        env:
+          TARBALL: ${{ steps.pack.outputs.tarball }}
+          VERSION: ${{ steps.version.outputs.version }}
+
+  # A separate job, so "Re-run failed jobs" repeats this check without trying to
+  # publish the same version again.
+  check-published:
+    needs: publish
+    if: needs.publish.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.x"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.x
+      - run: bun install --frozen-lockfile --ignore-scripts
+      # A new version can take a few minutes to reach every registry cache.
+      - name: Install the published version from npm and use it
+        run: |
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if bun run check:package "$NAME@$VERSION"; then exit 0; fi
+            echo "Attempt $attempt failed; trying again in 30 seconds."
+            sleep 30
+          done
+          echo "::error::$NAME@$VERSION was published, but it does not install and run from npm."
+          exit 1
+        env:
+          NAME: ${{ needs.publish.outputs.name }}
+          VERSION: ${{ needs.publish.outputs.version }}

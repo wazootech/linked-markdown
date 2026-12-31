@@ -1,0 +1,5 @@
+#!/bin/sh
+# fmt-check the repo with the Bun toolchain (bun fmt has no per-file mode here)
+staged=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '\.(ts|tsx|md)$')
+[ -z "$staged" ] && exit 0
+exec bun run fmt:check
