@@ -1,0 +1,62 @@
+{
+  "name": "@wazootech/linked-markdown",
+  "version": "0.1.1",
+  "description": "Read YAML, JSON or TOML front matter from Markdown as JSON-LD, so notes and docs become linked data. Works on Node.js, Bun, Deno and in browsers.",
+  "keywords": [
+    "front-matter",
+    "frontmatter",
+    "json-ld",
+    "linked-data",
+    "linked-markdown",
+    "markdown",
+    "rdf"
+  ],
+  "homepage": "https://github.com/wazootech/linked-markdown/tree/main/typescript#readme",
+  "bugs": "https://github.com/wazootech/linked-markdown/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wazootech/linked-markdown.git",
+    "directory": "typescript"
+  },
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "fmt": "bun fmt --no-script",
+    "fmt:check": "bun fmt --no-script --check",
+    "lint": "oxlint --deny-warnings",
+    "check": "bun check --no-script",
+    "test": "bun test",
+    "build": "tsdown",
+    "check:package": "bun scripts/check-package.ts",
+    "mutation": "stryker run",
+    "ci": "bun run fmt:check && bun run lint && bun run check && bun run test"
+  },
+  "devDependencies": {
+    "@rdfjs/types": "^2.0.0",
+    "@std/front-matter": "npm:@jsr/std__front-matter@^1.0.9",
+    "@stryker-mutator/core": "10.2.0",
+    "@types/node": "^26.0.0",
+    "jsonld": "^9.0.0",
+    "oxlint": "1.98.0",
+    "tsdown": "0.23.11",
+    "typescript": "^7.0.0"
+  }
+}

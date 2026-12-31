@@ -20,8 +20,8 @@ dcterms:replaces:
 
 **Repository:** [github.com/wazootech/linked-markdown](https://github.com/wazootech/linked-markdown)
 **Reference Implementations:**
-- TypeScript: [`@wazootech/linked-markdown`](https://www.npmjs.com/package/@wazootech/linked-markdown) on npm ([github.com/wazootech/linked-markdown-ts](https://github.com/wazootech/linked-markdown-ts))
-- Python: [`linked-markdown`](https://pypi.org/project/linked-markdown/) on PyPI ([github.com/wazootech/linked-markdown-py](https://github.com/wazootech/linked-markdown-py))
+- TypeScript: [`@wazootech/linked-markdown`](https://www.npmjs.com/package/@wazootech/linked-markdown) on npm ([github.com/wazootech/linked-markdown/tree/main/typescript](https://github.com/wazootech/linked-markdown/tree/main/typescript))
+- Python: [`linked-markdown`](https://pypi.org/project/linked-markdown/) on PyPI ([github.com/wazootech/linked-markdown/tree/main/python](https://github.com/wazootech/linked-markdown/tree/main/python))
 **License:** MIT
 
 ## Status of this document

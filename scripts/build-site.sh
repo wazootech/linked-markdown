@@ -2,6 +2,7 @@
 # Builds the static site into _site/: Markdown pages rendered to HTML with
 # pandoc, plus the raw .md, .json, .bib and .pdf sources copied alongside, and
 # the /ns page and its RDF files, which ns/build.mjs makes from ns/ns.ttl.
+# The libraries in python/ and typescript/ are not part of the site.
 #
 # The Cloudflare Workers Builds build command (`bash scripts/build-site.sh`;
 # see wrangler.jsonc).
@@ -66,12 +67,14 @@ while IFS= read -r -d '' f; do
   "$PANDOC" "$f" -f "$FORMAT" -t html -s \
     --metadata title="Linked Markdown Protocol" \
     -o "$out"
-done < <(find . -name '*.md' -not -path './.github/*' -not -path './.git/*' -not -path './_site/*' -not -path './conformance/cases/*' -print0)
+done < <(find . -name '*.md' -not -path './.github/*' -not -path './.git/*' -not -path './_site/*' -not -path './conformance/cases/*' \
+  -not -path './python/*' -not -path './typescript/*' -print0)
 
 # Copy raw source files alongside their directories for direct linking (paper.md, references.bib, etc.)
 find . \( -name '*.pdf' -o -name '*.bib' -o -name '*.json' -o -name '*.md' \) \
   -not -path './.github/*' -not -path './.git/*' -not -path './_site/*' \
   -not -path './conformance/cases/*' -not -path './node_modules/*' -not -path './.wrangler/*' \
+  -not -path './python/*' -not -path './typescript/*' \
   -print0 | while IFS= read -r -d '' f; do
   rel="${f#./}"
   dir="$(dirname "$rel")"

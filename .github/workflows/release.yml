@@ -1,0 +1,50 @@
+name: Publish PyPI
+
+# Off until the repository variable PUBLISH_PYPI is `true`: PyPI still trusts
+# wazootech/linked-markdown-py, so publishing from here would fail. Set it after
+# PyPI's trusted publisher names this repository and this file (#38).
+#
+# When it is on, a `python-v*` tag publishes python/pyproject.toml's version.
+on:
+  push:
+    tags:
+      - "python-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: python
+
+jobs:
+  publish-pypi:
+    name: Publish PyPI
+    if: vars.PUBLISH_PYPI == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # PyPI signs in with this job's identity.
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Install Python
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Build
+        run: uv build
+
+      - name: Publish to PyPI (trusted publishing)
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: python/dist/
+          skip-existing: true

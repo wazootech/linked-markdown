@@ -1,0 +1,4 @@
+# Not formatted by bun fmt: the static docs site (hand-written HTML and
+# generated artwork), and the lockfile.
+docs/
+bun.lock

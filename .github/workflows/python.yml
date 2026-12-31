@@ -1,0 +1,35 @@
+name: Python
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "python/**"
+      - "conformance/**"
+      - ".github/workflows/python.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "python/**"
+      - "conformance/**"
+      - ".github/workflows/python.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: python
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - run: uv run ruff check
+      - run: uv run ruff format --check
+      - run: uv run pytest
