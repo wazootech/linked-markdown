@@ -6,7 +6,7 @@ from rdflib import RDF, Literal, URIRef
 
 from linked_markdown import extract
 
-CONFORMANCE_ROOT = Path(__file__).parent.parent / "test" / "linked-markdown-spec" / "conformance"
+CONFORMANCE_ROOT = Path(__file__).parents[2] / "conformance"
 SCHEMA = rdflib.Namespace("https://schema.org/")
 
 

@@ -13,8 +13,8 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/wazootech/linked-markdown"
-Source = "https://github.com/wazootech/linked-markdown-py"
-Tracker = "https://github.com/wazootech/linked-markdown-py/issues"
+Source = "https://github.com/wazootech/linked-markdown/tree/main/python"
+Tracker = "https://github.com/wazootech/linked-markdown/issues"
 
 [dependency-groups]
 dev = [

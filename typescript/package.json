@@ -11,11 +11,12 @@
     "markdown",
     "rdf"
   ],
-  "homepage": "https://github.com/wazootech/linked-markdown-ts#readme",
-  "bugs": "https://github.com/wazootech/linked-markdown-ts/issues",
+  "homepage": "https://github.com/wazootech/linked-markdown/tree/main/typescript#readme",
+  "bugs": "https://github.com/wazootech/linked-markdown/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wazootech/linked-markdown-ts.git"
+    "url": "git+https://github.com/wazootech/linked-markdown.git",
+    "directory": "typescript"
   },
   "license": "MIT",
   "type": "module",

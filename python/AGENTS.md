@@ -1,8 +1,8 @@
 # Agent guidelines
 
-## What this repo is
+## What this folder is
 
-This repository contains the Python implementation of Linked Markdown.
+This folder contains the Python implementation of Linked Markdown. Run every command from `python/`.
 
 ## How to work here
 
@@ -14,9 +14,7 @@ This repository contains the Python implementation of Linked Markdown.
 
 ## Code health
 
-Family-wide rules live in the [wazootech workspace constitution](https://github.com/wazootech/workspace/blob/main/AGENTS.md#code-health-standards); this repo's specifics:
+Family-wide rules live in the [wazootech workspace constitution](https://github.com/wazootech/workspace/blob/main/AGENTS.md#code-health-standards); this folder's specifics:
 
-- Before pushing, run `uv run ruff check && uv run ruff format --check && uv run pytest` (CI runs the same).
-- `.github/workflows/secret-scan.yml` runs gitleaks on every PR and push to `main`.
-- Actions in `.github/workflows/` (CI and release) are pinned to commit SHAs; `renovate.json` keeps them current.
-- `.github/CODEOWNERS` assigns `* @EthanThatOneKid`.
+- Before pushing, run `uv run ruff check && uv run ruff format --check && uv run pytest` (`python.yml` runs the same when this folder or `conformance/` changes).
+- Don't push a `python-v*` tag yet: publishing from this repository is off (see `README.md`).

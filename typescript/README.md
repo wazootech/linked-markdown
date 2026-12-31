@@ -7,8 +7,8 @@
   <br /><br />
   <a href="https://www.npmjs.com/package/@wazootech/linked-markdown"><img src="https://img.shields.io/npm/v/%40wazootech%2Flinked-markdown" alt="npm" /></a>
   <a href="https://www.npmjs.com/package/@wazootech/linked-markdown"><img src="https://img.shields.io/npm/dm/%40wazootech%2Flinked-markdown" alt="npm downloads" /></a>
-  <a href="https://github.com/wazootech/linked-markdown-ts"><img src="https://img.shields.io/badge/GitHub-black?logo=github" alt="GitHub" /></a>
-  <a href="https://deepwiki.com/wazootech/linked-markdown-ts"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" /></a>
+  <a href="https://github.com/wazootech/linked-markdown/tree/main/typescript"><img src="https://img.shields.io/badge/GitHub-black?logo=github" alt="GitHub" /></a>
+  <a href="https://deepwiki.com/wazootech/linked-markdown"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" /></a>
 </p>
 
 Reads the YAML, JSON or TOML front matter of a Markdown document as JSON-LD. The
@@ -108,7 +108,7 @@ const quads = await jsonld.toRDF(result.attrs);
 ## Development
 
 ```sh
-git submodule update --init --recursive
+cd typescript
 bun install
 
 # Format, lint, type check and tests (what CI runs)
@@ -125,16 +125,19 @@ bun test
 bun test test/conformance_test.ts
 ```
 
-The conformance suite is consumed from the `wazootech/linked-markdown` spec
-repository as a git submodule.
+The conformance suite is [`conformance/`](https://github.com/wazootech/linked-markdown/tree/main/conformance) in this repository.
 
 ## Releases
 
-To publish a version, bump `version` in `package.json` in a pull request (a
+Publishing from this repository is off until npm trusts it
+([#38](https://github.com/wazootech/linked-markdown/issues/38)). Until then, a
+version bump here publishes nothing. The rest of this section applies after that.
+
+To publish a version, bump `version` in `typescript/package.json` in a pull request (a
 patch, unless the change breaks callers) and merge it. There is no tag or GitHub
 release to create. A merge that doesn't change the version publishes nothing.
 
-The Publish workflow runs the tests, checks the packed file on Node.js, Bun and
+The `publish.yml` workflow runs the tests, checks the packed file on Node.js, Bun and
 Deno, and publishes that same file. A version with a suffix, such as
 `0.2.0-rc.0`, goes to the `next` tag instead of `latest`.
 

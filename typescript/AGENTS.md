@@ -1,10 +1,10 @@
 # Agent guidelines
 
-## What this repo is
+## What this folder is
 
-This repository contains the TypeScript implementation of Linked Markdown,
-published to npm as `@wazootech/linked-markdown`. The toolchain is Bun; the
-package also runs on Node.js, Deno and in browsers.
+This folder contains the TypeScript implementation of Linked Markdown, published to
+npm as `@wazootech/linked-markdown`. The toolchain is Bun; the package also runs
+on Node.js, Deno and in browsers. Run every command from `typescript/`.
 
 ## How to work here
 
@@ -29,17 +29,17 @@ package also runs on Node.js, Deno and in browsers.
 - Run `bun run ci` for the whole local gate: `bun fmt --check`, Oxlint, `bun
 check`, and the tests.
 - Keep exported API changes reflected in README examples.
-- Merging a new `version` in `package.json` publishes it to npm (`publish.yml`); see
-  [Releases](README.md#releases). Never run `npm publish` by hand.
+- Don't bump `version` yet: publishing from this repository is off (see
+  [Releases](README.md#releases)). Never run `npm publish` by hand.
 
 ## Code health
 
 Family-wide rules live in the
 [wazootech workspace constitution](https://github.com/wazootech/workspace/blob/main/AGENTS.md#code-health-standards);
-this repo's specifics:
+this folder's specifics:
 
-- Before pushing, run `bun run ci`; CI runs it on every pull request and push to
-  `main`.
+- Before pushing, run `bun run ci`; `typescript.yml` runs it when this folder or
+  `conformance/` changes.
 - After writing tests, run `bun run mutation --mutate src/errors.ts` on the source
   files they cover, one by one or with commas. Add `:10-40` to a path to check only
   those lines. Stryker changes the code in small ways and lists each change that no
@@ -49,13 +49,10 @@ this repo's specifics:
 - Oxlint (`.oxlintrc.json`, `--deny-warnings`) enforces `no-explicit-any` and
   `ban-ts-comment` (no `@ts-ignore`), and `tsconfig.json` sets `strict: true`.
   `bun fmt` is the formatter; `.prettierignore` lists what it skips.
-- `secret-scan.yml` runs gitleaks on every pull request and push to `main`;
-  never commit credentials.
 - Workflow actions are pinned to full commit SHAs with a version comment. Bun
   floats on `1.x` in every workflow (the one allowed unpinned toolchain, owner
   decision 2026-11-23, wazootech/workspace#50) and CI installs with
   `bun install --frozen-lockfile`, so commit any `bun.lock` change.
-- `code-health.yml` fails on a file over 120 lines of code (300 for tests);
+- The `code-health` job in `typescript.yml` fails on a file over 120 lines of code (300 for tests);
   files that were already over it are listed there with a ceiling that only
   shrinks. A `TODO`/`FIXME` without an issue link only warns.
-- `.github/CODEOWNERS` routes review to the repo owner.

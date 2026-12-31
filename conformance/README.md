@@ -100,14 +100,14 @@ Each error case MUST throw a `LinkedMarkdownError` with the specified error code
 4. Add an entry in `manifest.json` under `cases` following the existing structure.
 5. Run the conformance suite in both reference implementations:
    ```sh
-   # TypeScript
-   deno test --allow-read --allow-env=LMD_CONFORMANCE_ROOT test/conformance_test.ts
-   
-   # Python
+   # TypeScript, from typescript/
+   bun test
+
+   # Python, from python/
    uv run pytest
    ```
 
 ## Reference implementations
 
-- [**TypeScript**](https://github.com/wazootech/linked-markdown-ts) — `@wazootech/linked-markdown` on npm
-- [**Python**](https://github.com/wazootech/linked-markdown-py) — `linked-markdown-py` on PyPI
+- [**TypeScript**](https://github.com/wazootech/linked-markdown/tree/main/typescript) — `@wazootech/linked-markdown` on npm
+- [**Python**](https://github.com/wazootech/linked-markdown/tree/main/python) — `linked-markdown` on PyPI

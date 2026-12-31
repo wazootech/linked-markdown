@@ -2,13 +2,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { extract } from "../src/mod.ts";
+import { conformanceRoot } from "./conformance-root.ts";
 import jsonld from "jsonld";
 import type { Quad } from "@rdfjs/types";
-
-const conformanceRoot = new URL(
-  "./linked-markdown-spec/conformance/",
-  import.meta.url,
-);
 
 test("valid-yaml-marker loads into RDF/JS quads", async () => {
   const input = await readFile(

@@ -1,21 +1,35 @@
-name: Publish
+name: Publish npm
 
-# A push to main publishes package.json's version to npm, unless that version is
-# already there. npm accepts this workflow file in this repository (trusted
-# publishing), so there is no token, and it records where the package was built.
+# Off until the repository variable PUBLISH_NPM is `true`: npm still trusts
+# wazootech/linked-markdown-ts, so publishing from here would fail. Set it after
+# npm's trusted publisher names this repository and this file (#38).
+#
+# When it is on, a push to main publishes typescript/package.json's version to
+# npm, unless that version is already there. npm accepts this workflow file
+# (trusted publishing), so there is no token, and it records where the package
+# was built.
 on:
   push:
     branches: [main]
+    paths:
+      - "typescript/**"
+      - ".github/workflows/publish.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 # One version at a time, so two close together can't publish out of order.
 concurrency:
-  group: publish
+  group: publish-npm
+
+defaults:
+  run:
+    working-directory: typescript
 
 jobs:
   publish:
+    if: vars.PUBLISH_NPM == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -27,8 +41,6 @@ jobs:
       published: ${{ steps.publish.outputs.published }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          submodules: recursive
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: "1.x"

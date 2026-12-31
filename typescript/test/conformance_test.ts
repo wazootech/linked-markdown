@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import process from "node:process";
 import { test } from "node:test";
 import { extract, LinkedMarkdownError } from "../src/mod.ts";
+import { conformanceRoot } from "./conformance-root.ts";
 
 interface ManifestCase {
   id: string;
@@ -15,11 +15,6 @@ interface ManifestCase {
   };
 }
 
-const envRoot = process.env.LMD_CONFORMANCE_ROOT;
-
-const conformanceRoot = envRoot
-  ? new URL(`${envRoot.replaceAll("\\", "/")}/`)
-  : new URL("./linked-markdown-spec/conformance/", import.meta.url);
 const manifest = JSON.parse(
   await readFile(new URL("manifest.json", conformanceRoot), "utf8"),
 ) as { cases: ManifestCase[] };

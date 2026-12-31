@@ -6,23 +6,11 @@ import pytest
 from linked_markdown.errors import LinkedMarkdownError
 from linked_markdown.extract import extract
 
-
-def _find_conformance_root() -> Path:
-    # Try multiple locations to find the submodule
-    candidates = [
-        Path(__file__).parent / "linked-markdown-spec" / "conformance",
-        Path(__file__).parent.parent / "test" / "linked-markdown-spec" / "conformance",
-    ]
-    for candidate in candidates:
-        if (candidate / "manifest.json").exists():
-            return candidate
-    raise RuntimeError(
-        "Cannot find conformance fixtures; run 'git submodule update --init --recursive'"
-    )
+CONFORMANCE_ROOT = Path(__file__).parents[2] / "conformance"
 
 
 def conformance_cases():
-    root = _find_conformance_root()
+    root = CONFORMANCE_ROOT
     manifest = json.loads((root / "manifest.json").read_text())
     for case in manifest["cases"]:
         expect = case.get("expect", {})

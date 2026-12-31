@@ -1,7 +1,7 @@
 # Linked Markdown Python
 
 [![PyPI version](https://badge.fury.io/py/linked-markdown.svg)](https://pypi.org/project/linked-markdown/)
-[![CI](https://github.com/wazootech/linked-markdown-py/actions/workflows/ci.yml/badge.svg)](https://github.com/wazootech/linked-markdown-py/actions)
+[![CI](https://github.com/wazootech/linked-markdown/actions/workflows/python.yml/badge.svg)](https://github.com/wazootech/linked-markdown/actions/workflows/python.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Python implementation of Linked Markdown, packaged for PyPI.
@@ -61,7 +61,13 @@ g.parse(data=json.dumps(result.attrs), format="json-ld")
 ## Development
 
 ```sh
-git submodule update --init --recursive
+cd python
 uv sync
 uv run pytest
 ```
+
+The conformance suite is [`conformance/`](https://github.com/wazootech/linked-markdown/tree/main/conformance) in this repository.
+
+## Releases
+
+Publishing from this repository is off until PyPI trusts it ([#38](https://github.com/wazootech/linked-markdown/issues/38)). After that, bump `version` in `python/pyproject.toml` and push a `python-v<version>` tag to publish it.

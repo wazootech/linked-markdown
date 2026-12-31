@@ -1,21 +1,19 @@
 # Agent Guide for Linked Markdown
 
-This repository is the **specification home of Linked Markdown (LMD)**: the
-normative spec, the shared conformance suite, and community materials. The
-only test here is for `ns/`; other verification happens in the language
-implementations that consume `conformance/`, which mirror their CI exactly.
+This repository holds the **Linked Markdown (LMD)** specification, the shared
+conformance suite, the Python and TypeScript libraries, and community materials.
 
 ## Verification
 
-Run the conformance suites from the implementation repos, not here:
+Read [`python/AGENTS.md`](python/AGENTS.md) or
+[`typescript/AGENTS.md`](typescript/AGENTS.md) before working in either folder.
 
-- **`repos/linked-markdown-ts`** (Deno):
-  `deno fmt --check && deno lint && deno task check && deno task test`
-- **`repos/linked-markdown-py`** (uv/pytest):
-  `uv run ruff format --check && uv run ruff check && uv run pytest`
+- **`typescript/`**: `bun install --frozen-lockfile --ignore-scripts && bun run ci`
+- **`python/`**: `uv run ruff check && uv run ruff format --check && uv run pytest`
+- **`ns/`**: `node --test ns/*.test.mjs`
 
-If a spec change is under review, run both suites against a branch that
-consumes the updated spec before landing it.
+Both libraries test against `conformance/`, so run both suites after changing it.
+CI runs each library's checks when its folder or `conformance/` changes.
 
 ## Style guidelines
 
@@ -28,6 +26,8 @@ consumes the updated spec before landing it.
 - **`spec/`** — The LMD specification (W3C JSON-LD CG work item)
 - **`ns/`** — The `lmd:` terms of earlier drafts and what replaces them, published at https://linked-markdown.wazoo.dev/ns
 - **`conformance/`** — Shared language-agnostic conformance test suite
+- **`python/`** — The Python library, `linked-markdown` on PyPI
+- **`typescript/`** — The TypeScript library, `@wazootech/linked-markdown` on npm
 - **`paper/`** — The academic paper describing LMD
 - **`community/`** — W3C Community Group introduction materials
 - **`examples/`** — Example LMD documents
@@ -38,11 +38,15 @@ The LMD spec defines a single processor tier: **LMD-Extract**. A conforming proc
 
 See [spec/index.md](spec/index.md) for full details.
 
+## Site
+
+Merging to `main` deploys https://linked-markdown.wazoo.dev (Cloudflare Workers Builds). `scripts/build-site.sh` copies every Markdown, JSON, BibTeX and PDF file it finds, so exclude any new folder that is not part of the site, as it does for `python/` and `typescript/`.
+
 ## Code health
 
 Family-wide rules live in the [wazootech workspace constitution](https://github.com/wazootech/workspace/blob/main/AGENTS.md#code-health-standards); this repo's specifics:
 
-- This repo has no formatter. `node --test ns/*.test.mjs` checks that the published `lmd:` terms and their replacements (`ns/ns.ttl`) equal those in `spec/index.md`; change both together. Verify other spec changes through the implementation repos as described under Verification.
+- Outside `python/` and `typescript/` there is no formatter. `node --test ns/*.test.mjs` checks that the published `lmd:` terms and their replacements (`ns/ns.ttl`) equal those in `spec/index.md`; change both together. Verify other spec changes with both libraries as described under Verification.
 - `.github/workflows/secret-scan.yml` runs gitleaks on every PR and push to `main`.
 - Actions in `.github/workflows/` are pinned to commit SHAs; `renovate.json` keeps them current.
 - `.github/CODEOWNERS` assigns `* @EthanThatOneKid`.
