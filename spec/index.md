@@ -172,6 +172,7 @@ Frontmatter MUST be a JSON-LD 1.1 document delimited by a supported delimiter pa
 | `= toml =` | TOML (accepted, not recommended) | `= toml =` |
 
 The format hint determines how the processor parses the frontmatter content:
+
 - **YAML-family**: processed with a YAML 1.x parser (which natively handles JSON).
 - **JSON**: processed with a JSON parser.
 - **TOML**: processed with a TOML parser.
@@ -201,6 +202,7 @@ YAML syntax is also conforming:
   schema: https://schema.org/
 name: Example Document
 ---
+```
 
 ### 4.2. Fields
 
@@ -249,6 +251,7 @@ IRIs in `@id` and link targets MUST be validated to prevent injection of unexpec
 ## 8. IANA considerations
 
 Linked Markdown does not currently require any IANA registrations. Future versions may request:
+
 - A media type registration (e.g., `text/lmd` or `application/lmd+json`)
 - A URI scheme registration (if a dedicated `lmd:` scheme is desired)
 
@@ -261,7 +264,7 @@ These considerations are deferred until the protocol reaches stability at versio
 "@id": https://example.org/docs/people/alice-smith
 "@type":
   - schema:Person
-@context:
+"@context":
   schema: https://schema.org/
   wiki: https://example.org/docs/
 name: Alice Smith
