@@ -121,7 +121,7 @@ The `@id` SHOULD be a dereferenceable HTTP(S) IRI. The `@id` MAY be a URN or tag
 An LMD document SHOULD declare its semantic type via `@type`. The value SHOULD be one or more IRI references, which may use CURIE notation when a `@context` is present.
 
 ```yaml
-@type:
+"@type":
   - schema:Person
 ```
 
@@ -132,7 +132,7 @@ The `@context` field defines the prefix mappings for CURIE expansion within the 
 The context MUST include at minimum:
 
 ```yaml
-@context:
+"@context":
   schema: https://schema.org/
 ```
 
