@@ -7,8 +7,9 @@ PANDOC = pandoc
 
 all: $(OUTPUT)
 
-$(OUTPUT): $(SOURCE) $(HEADER) $(BIB)
+$(OUTPUT): $(SOURCE) $(HEADER) $(BIB) Makefile
 	$(PANDOC) $(SOURCE) \
+		--from=markdown+gfm_auto_identifiers \
 		--include-in-header=$(HEADER) \
 		--bibliography=$(BIB) \
 		--citeproc \

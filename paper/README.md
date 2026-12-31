@@ -28,6 +28,7 @@ Or directly with Pandoc:
 
 ```sh
 pandoc paper.md \
+  --from=markdown+gfm_auto_identifiers \
   --include-in-header=header.preamble \
   --bibliography=references.bib \
   --citeproc \

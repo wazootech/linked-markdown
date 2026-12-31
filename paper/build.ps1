@@ -35,6 +35,7 @@ if (-not $xelatex) {
 
 Write-Host "Building $Output ..."
 & pandoc $Source `
+    --from=markdown+gfm_auto_identifiers `
     --include-in-header=$Header `
     --bibliography=$Bib `
     --citeproc `
