@@ -5,8 +5,8 @@
   <br /><br />
   <em>TypeScript implementation of Linked Markdown.</em>
   <br /><br />
-  <a href="https://www.npmjs.com/package/@wazootech/linked-markdown"><img src="https://img.shields.io/npm/v/%40wazootech%2Flinked-markdown" alt="npm" /></a>
-  <a href="https://www.npmjs.com/package/@wazootech/linked-markdown"><img src="https://img.shields.io/npm/dm/%40wazootech%2Flinked-markdown" alt="npm downloads" /></a>
+  <a href="https://npmx.dev/package/@wazootech/linked-markdown"><img src="https://img.shields.io/npm/v/%40wazootech%2Flinked-markdown" alt="npm" /></a>
+  <a href="https://npmx.dev/package/@wazootech/linked-markdown"><img src="https://img.shields.io/npm/dm/%40wazootech%2Flinked-markdown" alt="npm downloads" /></a>
   <a href="https://github.com/wazootech/linked-markdown/tree/main/typescript"><img src="https://img.shields.io/badge/GitHub-black?logo=github" alt="GitHub" /></a>
   <a href="https://deepwiki.com/wazootech/linked-markdown"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" /></a>
 </p>
